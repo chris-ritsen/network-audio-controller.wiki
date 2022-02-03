@@ -1,0 +1,58 @@
+```
+./network_audio_controller.py -d avio-usb-3 -l --list-tx --list-rx
+avio-usb-3                                                        
+1:Left
+2:Right
+1:Left
+2:Right
+```
+
+```
+./network_audio_controller.py -d avio-usb-3 -l --list-tx --list-rx --json
+{
+  "avio-usb-3._netaudio-arc._udp.local.": {
+    "ipv4": "192.168.1.43",
+    "name": "avio-usb-3",
+    "receivers": {
+      "1": "Left",
+      "2": "Right"
+    },
+    "subscriptions": [
+      [
+        "Left@avio-usb-3",
+        "13@lx-dante"
+      ],
+      [
+        "Right@avio-usb-3",
+        "13@lx-dante"
+      ]
+    ],
+    "transmitters": [
+      {
+        "name": "Left",
+        "number": 1
+      },
+      {
+        "name": "Right",
+        "number": 2
+      }
+    ]
+  }
+}
+```
+
+```
+./network_audio_controller.py -d avio-usb-3 --channel-type=rx --set-channel-name='Output 1' --channel-number 1
+Setting name of rx channel 1 for "avio-usb-3" 192.168.1.43 to Output 1
+
+./network_audio_controller.py -d avio-usb-3 --list-rx                                               
+1:Output 1
+2:Right
+
+./network_audio_controller.py -d avio-usb-3 --channel-type=rx --reset-channel-name --channel-number 1 
+Resetting name of rx channel 1 for "avio-usb-3" 192.168.1.43
+
+./network_audio_controller.py -d avio-usb-3 --list-rx                                                   
+1:Left
+2:Right
+```
