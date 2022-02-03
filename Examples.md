@@ -1,4 +1,4 @@
-#### List all devices on the network
+#### List names of devices on the network
 ```
 ./network_audio_controller.py -l
 avio-usb
