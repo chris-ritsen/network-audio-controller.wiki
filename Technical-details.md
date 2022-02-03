@@ -4,36 +4,33 @@ Right now, I'm implementing this in python as an excuse to learn more about the 
 
 The initial efforts for this project was originally documented on a [gearspace discussion](https://gearspace.com/board/music-computers/1221989-dante-routing-without-dante-controller-possible.html). 
 
-### mDNS services
----
-### Dante Controller preset XML
----
-### General request/response format
-#### Sequence numbers
-#### Command
-#### Arguments
-#### Length
+# mDNS services
 
-### Receivers
----
-#### Paging results
-#### Add/remove channel subscriptions
+# Dante Controller presets
 
-### Transmitters
----
-#### Disabled channels
-#### Paging results
-#### Friendly channel names
+# General request/response format
+## Sequence numbers
+## Command
+## Arguments
+## Length
 
-### Device controls
----
-#### Settings
-##### Device name
-##### Channel name
-##### Encoding
-##### Gain level
-##### Latency
-##### Sample rate
-#### Reboot device
-#### Device information
-#### Channel count
+# Receivers
+## Paging results
+## Add/remove channel subscriptions
+
+# Transmitters
+## Disabled channels
+## Paging results
+## Friendly channel names
+
+# Device controls
+## Settings
+### Device name
+### Channel name
+### Encoding
+### Gain level
+### Latency
+### Sample rate
+## Reboot device
+## Device information
+## Channel count
