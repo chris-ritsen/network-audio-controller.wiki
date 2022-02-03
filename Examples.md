@@ -1,3 +1,14 @@
+#### List all devices on the network
+```
+./network_audio_controller.py -l
+avio-usb
+avio-usb-2
+avio-usb-3
+dinet-tx-1
+lx-dante
+macbook
+```
+
 #### Listing channels
 ```
 ./network_audio_controller.py -d avio-usb-3 -l --list-tx --list-rx
