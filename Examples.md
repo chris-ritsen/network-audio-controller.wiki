@@ -8,6 +8,13 @@ avio-usb-3
 2:Right
 ```
 
+#### Listing subscriptions
+```
+./network_audio_controller.py --list-subscriptions -d 192.168.1.43
+Left@avio-usb-3 -> 13@lx-dante
+Right@avio-usb-3 -> 13@lx-dante
+```
+
 #### JSON output
 ```
 ./network_audio_controller.py -d avio-usb-3 -l --list-tx --list-rx --json
