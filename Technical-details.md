@@ -4,6 +4,8 @@ Right now, I'm implementing this in python as an excuse to learn more about the 
 
 The initial efforts for this project was originally documented on a [gearspace discussion](https://gearspace.com/board/music-computers/1221989-dante-routing-without-dante-controller-possible.html). 
 
+### mDNS services
+### Dante Controller preset XML
 ### General request/response format
 #### Sequence numbers
 #### Command
