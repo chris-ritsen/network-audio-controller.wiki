@@ -21,7 +21,7 @@ The initial efforts for this project was originally documented on a [gearspace d
 #### Device info
 #### Channel count
 
-### Device settings
+### Device controls
 #### Device name
 #### Channel name
 #### Encoding
