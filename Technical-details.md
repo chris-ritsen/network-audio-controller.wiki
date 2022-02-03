@@ -1,4 +1,4 @@
-This program was created by looking at network requests and preset files made by Dante Controller. Parsing the binary data from the network requests and their responses took some effort. Not all of the commands have been explored yet. All known commands will be documented here. As the official API for embedded devices isn't public information, most of this information is guesswork and will likely be wrong or unreliable.
+This program was created by looking at network requests and preset files made by Dante Controller. Parsing the binary data from the network requests and their responses required some effort. Not all of the commands have been explored yet. All known commands will be documented here. As the official API for embedded devices isn't public information, most of this information is guesswork and will likely be wrong or unreliable.
 
 Right now, I'm implementing this in python as an excuse to learn more about the language, but eventually this will be ported to others. The most likely second language is going to be JavaScript (node).
 
