@@ -49,7 +49,7 @@ Right@avio-usb-3 -> 13@lx-dante
   }
 }
 ```
-#### Setting channel name
+#### Setting a channel name
 ```
 ./network_audio_controller.py -d avio-usb-3 --channel-type=rx --set-channel-name='Output 1' --channel-number 1
 Setting name of rx channel 1 for "avio-usb-3" 192.168.1.43 to Output 1
@@ -66,7 +66,7 @@ Resetting name of rx channel 1 for "avio-usb-3" 192.168.1.43
 2:Right
 ```
 
-#### Changing device name
+#### Changing the device name
 
 ```
 ./network_audio_controller.py --set-device-name 'DI box' -d 192.168.1.41 
