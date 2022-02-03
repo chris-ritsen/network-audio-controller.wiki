@@ -9,12 +9,20 @@ lx-dante
 macbook
 ```
 
+##### mDNS timeout
 Use `-w` to set the mDNS timeout. If it's too short, there won't be enough time to find all of the devices. Setting it to a very long value will allow monitoring of device name changes or otherwise appearing/disappearing from the network.
+
 ```
 ./network_audio_controller.py -l -w 0.01
 avio-usb-2
 avio-usb-3
 dinet-tx-1
+```
+
+##### Find the name of a device by network address
+```
+./network_audio_controller.py -l -d 192.168.1.39
+lx-dante
 ```
 
 #### Listing channels
