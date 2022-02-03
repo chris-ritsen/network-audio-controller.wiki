@@ -13,6 +13,7 @@ The initial efforts for this project was originally documented on a [gearspace d
 #### Add/remove channel subscriptions
 
 ### Transmitters
+#### Disabled channels
 #### Paging results
 #### Friendly channel names
 
