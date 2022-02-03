@@ -17,15 +17,14 @@ The initial efforts for this project was originally documented on a [gearspace d
 #### Paging results
 #### Friendly channel names
 
-### Device information
-#### Device info
-#### Channel count
-
 ### Device controls
-#### Device name
-#### Channel name
-#### Encoding
-#### Gain level
-#### Latency
+#### Settings
+##### Device name
+##### Channel name
+##### Encoding
+##### Gain level
+##### Latency
+##### Sample rate
 #### Reboot device
-#### Sample rate
+#### Device information
+#### Channel count
