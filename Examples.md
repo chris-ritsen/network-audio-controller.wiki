@@ -98,6 +98,7 @@ Resetting name of rx channel 1 for "avio-usb-3" 192.168.1.43
 ```
 ./network_audio_controller.py --set-device-name 'DI box' -d 192.168.1.41 
 Setting device name for "dinet-tx-1" 192.168.1.41 to DI box
+
 ./network_audio_controller.py -l -d 192.168.1.41                        
 DI box
 
