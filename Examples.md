@@ -42,6 +42,39 @@ Left@avio-usb-3 -> 13@lx-dante
 Right@avio-usb-3 -> 13@lx-dante
 ```
 
+#### Changing a channel name
+```
+./network_audio_controller.py -d avio-usb-3 --channel-type=rx --set-channel-name='Output 1' --channel-number 1
+Setting name of rx channel 1 for "avio-usb-3" 192.168.1.43 to Output 1
+
+./network_audio_controller.py -d avio-usb-3 --list-rx                                               
+1:Output 1
+2:Right
+
+./network_audio_controller.py -d avio-usb-3 --channel-type=rx --reset-channel-name --channel-number 1 
+Resetting name of rx channel 1 for "avio-usb-3" 192.168.1.43
+
+./network_audio_controller.py -d avio-usb-3 --list-rx                                                   
+1:Left
+2:Right
+```
+
+#### Changing the device name
+
+```
+./network_audio_controller.py --set-device-name 'DI box' -d 192.168.1.41 
+Setting device name for "dinet-tx-1" 192.168.1.41 to DI box
+
+./network_audio_controller.py -l -d 192.168.1.41                        
+DI box
+
+./network_audio_controller.py --reset-device-name -d 192.168.1.41 
+Resetting device name for "DI box" 192.168.1.41
+
+./network_audio_controller.py -l -d 192.168.1.41                 
+DiNET-TX-8031d3
+```
+
 #### JSON output
 ```
 ./network_audio_controller.py -d avio-usb-3 -l --list-tx --list-rx --json
@@ -75,36 +108,4 @@ Right@avio-usb-3 -> 13@lx-dante
     ]
   }
 }
-```
-#### Changing a channel name
-```
-./network_audio_controller.py -d avio-usb-3 --channel-type=rx --set-channel-name='Output 1' --channel-number 1
-Setting name of rx channel 1 for "avio-usb-3" 192.168.1.43 to Output 1
-
-./network_audio_controller.py -d avio-usb-3 --list-rx                                               
-1:Output 1
-2:Right
-
-./network_audio_controller.py -d avio-usb-3 --channel-type=rx --reset-channel-name --channel-number 1 
-Resetting name of rx channel 1 for "avio-usb-3" 192.168.1.43
-
-./network_audio_controller.py -d avio-usb-3 --list-rx                                                   
-1:Left
-2:Right
-```
-
-#### Changing the device name
-
-```
-./network_audio_controller.py --set-device-name 'DI box' -d 192.168.1.41 
-Setting device name for "dinet-tx-1" 192.168.1.41 to DI box
-
-./network_audio_controller.py -l -d 192.168.1.41                        
-DI box
-
-./network_audio_controller.py --reset-device-name -d 192.168.1.41 
-Resetting device name for "DI box" 192.168.1.41
-
-./network_audio_controller.py -l -d 192.168.1.41                 
-DiNET-TX-8031d3
 ```
