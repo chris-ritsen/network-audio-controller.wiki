@@ -1,4 +1,4 @@
-This was created by looking at network requests made by Dante Controller. Parsing the binary data in the requests and responses took some effort and only some of the commands have been explored. All known commands will be documented here. As the official API for embedded devices isn't public information, most of this information is guesswork and will likely be wrong or unreliable.
+This program was created by looking at network requests and exported preset XML files made by Dante Controller. Parsing the binary data in the network requests and their responses took some effort. Not all of the commands have been explored yet. All known commands will be documented here. As the official API for embedded devices isn't public information, most of this information is guesswork and will likely be wrong or unreliable.
 
 The initial efforts for this project was originally documented on a [gearspace discussion](https://gearspace.com/board/music-computers/1221989-dante-routing-without-dante-controller-possible.html). 
 
