@@ -53,6 +53,9 @@ Right@avio-usb-3 -> 13@lx-dante
 ```
 
 #### Add a subscription
+If `--tx-device-name` is not specified, the same device as the one targetted by `-d` will be used. 
+Nothing stops you from making invalid connections that would normally be prohibited by Dante Controller's interface.
+
 ```
 ./network_audio_controller.py -d lx-dante --add-subscription='100' --tx-channel-name='100' --tx-device-name='lx-dante'
 
