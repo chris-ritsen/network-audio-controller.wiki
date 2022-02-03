@@ -10,7 +10,7 @@ The initial efforts for this project was originally documented on a [gearspace d
 
 ### Receivers
 #### Paging results
-#### Add/remove channel subscription
+#### Add/remove channel subscriptions
 
 ### Transmitters
 #### Paging results
