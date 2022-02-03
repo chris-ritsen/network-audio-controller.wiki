@@ -41,6 +41,28 @@ avio-usb-3
 Left@avio-usb-3 -> 13@lx-dante
 Right@avio-usb-3 -> 13@lx-dante
 ```
+#### Remove a subscription
+```
+./network_audio_controller.py -d lx-dante --remove-subscription='100'
+
+./network_audio_controller.py -d lx-dante --list-subscriptions
+…
+99@lx-dante -> 99@lx-dante
+101@lx-dante -> 101@lx-dante
+…
+```
+
+#### Add a subscription
+```
+./network_audio_controller.py -d lx-dante --add-subscription='100' --tx-channel-name='100' --tx-device-name='lx-dante'
+
+./network_audio_controller.py -d lx-dante --list-subscriptions
+…
+99@lx-dante -> 99@lx-dante
+100@lx-dante -> 100@lx-dante
+101@lx-dante -> 101@lx-dante
+…
+```
 
 #### Changing a channel name
 ```
