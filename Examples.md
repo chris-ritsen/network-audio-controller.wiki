@@ -102,35 +102,72 @@ DiNET-TX-8031d3
 
 #### JSON output
 ```
-./network_audio_controller.py -d avio-usb-3 -l --list-tx --list-rx --json
+./network_audio_controller.py --json -d avio-usb-3
 {
-  "avio-usb-3._netaudio-arc._udp.local.": {
-    "ipv4": "192.168.1.43",
-    "name": "avio-usb-3",
-    "receivers": {
-      "1": "Left",
-      "2": "Right"
+  "ipv4": "192.168.1.43",
+  "name": "avio-usb-3",
+  "receivers": {
+    "1": {
+      "name": "Left",
+      "number": 1
     },
-    "subscriptions": [
-      [
-        "Left@avio-usb-3",
-        "13@lx-dante"
-      ],
-      [
-        "Right@avio-usb-3",
-        "13@lx-dante"
-      ]
-    ],
-    "transmitters": [
-      {
-        "name": "Left",
-        "number": 1
+    "2": {
+      "name": "Right",
+      "number": 2
+    }
+  },
+  "server_name": "AVIOUSB-510295.local.",
+  "services": {
+    "avio-usb-3._netaudio-arc._udp.local.": {
+      "name": "avio-usb-3._netaudio-arc._udp.local.",
+      "port": 4440,
+      "properties": {
+        "arcp_vers": "2.7.41",
+        "arcp_min": "0.2.4",
+        "router_vers": "4.0.2",
+        "router_info": "DIOUSB",
+        "mf": "Audinate",
+        "model": "DIOUSB"
       },
-      {
-        "name": "Right",
-        "number": 2
-      }
+      "type": "_netaudio-arc._udp.local."
+    },
+    "avio-usb-3._netaudio-dbc._udp.local.": {
+      "name": "avio-usb-3._netaudio-dbc._udp.local.",
+      "port": 4455,
+      "properties": {},
+      "type": "_netaudio-dbc._udp.local."
+    },
+    "avio-usb-3._netaudio-cmc._udp.local.": {
+      "name": "avio-usb-3._netaudio-cmc._udp.local.",
+      "port": 8800,
+      "properties": {
+        "id": "001dc1fffe510295",
+        "process": "0",
+        "cmcp_vers": "1.2.0",
+        "cmcp_min": "1.0.0",
+        "server_vers": "4.0.2",
+        "channels": "0x6000004d",
+        "mf": "Audinate",
+        "model": "DIOUSB"
+      },
+      "type": "_netaudio-cmc._udp.local."
+    }
+  },
+  "subscriptions": [
+    [
+      "Left@avio-usb-3",
+      "125_AAAAAAAAAAAAAAAAAAAAAAAAAAA@lx-dante"
     ]
+  ],
+  "transmitters": {
+    "1": {
+      "name": "Left",
+      "number": 1
+    },
+    "2": {
+      "name": "Right",
+      "number": 2
+    }
   }
 }
 ```
