@@ -156,7 +156,7 @@ DiNET-TX-8031d3
   "subscriptions": [
     [
       "Left@avio-usb-3",
-      "125_AAAAAAAAAAAAAAAAAAAAAAAAAAA@lx-dante"
+      "125@lx-dante"
     ]
   ],
   "transmitters": {
