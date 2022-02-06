@@ -142,10 +142,10 @@ This request is done on port 8700. Possible values are:
 - 176400
 - 192000
 
-| Position  | Example value | Purpose |
-| --- | --- | --- |
-| 0:36  | - | Fixed string for this request; not really important  |
-| 36:40  | 02ee00 | Sample rate in Hz |
+| Position  | Hex value | Dec value | Purpose |
+| --- | --- | --- | --- |
+| 0:36 | | | Fixed string for this request; not really important  |
+| 36:40 | 02ee00 | 192000 | Sample rate in Hz |
 
 #### Examples
 ```
