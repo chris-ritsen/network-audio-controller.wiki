@@ -34,7 +34,7 @@ echo '27ff000affff10010000' | xxd -r -p | nc -N -w1 -u 192.168.1.42 4440 | xxd
 00000000: 27ff 000a ffff 1001 0001                 ')........
 ```
 
-| Position  | Example value | Purpose|
+| Position  | Example value | Purpose |
 | --- | --- | --- |
 | 0  | 27 | Fixed value |
 | 1  | 29 | Some kind of sequence ID or program identifier. The same value will be returned in the reply. |
@@ -57,6 +57,11 @@ Dante Controller doesn't actually have a feature to reset the device name beside
 # Device controls
 ## Settings
 ### Device name
+| Position  | Example value | Purpose |
+| --- | --- | --- |
+| 6:7  | 1001 | Command ID  |
+| 10:-1  | 41 | Device name |
+
 Without arguments, the device name will be reset:
 ```27ff000affff10010000```
 
@@ -72,6 +77,10 @@ abcdefghijklmnopqrstuvwxyxABCDE
 ```
 
 If a name is given that is over the maximum length of 31 characters the name will still be set, but will be truncated. 
+
+The response is always the same:
+
+```27ff000affff10010001```
 
 ### Channel name
 ### Encoding
