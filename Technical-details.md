@@ -4,7 +4,7 @@ Right now, I'm implementing this in python as an excuse to learn more about the 
 
 The initial efforts for this project was originally documented on a [gearspace discussion](https://gearspace.com/board/music-computers/1221989-dante-routing-without-dante-controller-possible.html). 
 
-# mDNS services
+# mDNS services and ports
 Each device can be found using mDNS and filtering the service type to one of the following:
 
 - _netaudio-cmc._udp
@@ -21,8 +21,9 @@ Some commmon examples of ports used are these:
 - 4440 (Audio control)
 - 4455 (Audio control)
 - 8800 (Control & Monitoring)
+- 8700 (Device settings such as sample rate, encoding, level control)
 
-The ports for routing are the audio control ones.
+The ports for routing are the audio control ones (`_netaudio-arc._udp`). Port 8700 isn't advertised as a mNDS service.
 
 # Dante Controller presets
 
