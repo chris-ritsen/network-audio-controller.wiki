@@ -71,6 +71,8 @@ Nothing stops you from making invalid connections that would normally be prohibi
 ./network_audio_controller.py -d a32 --set-sample-rate 48000
 Setting sample rate of for "a32" 192.168.1.34 to 48000
 
+./network_audio_controller.py -d a32 --set-sample-rate 192000
+Setting sample rate of for "a32" 192.168.1.34 to 192000
 ```
 
 #### Changing a channel name
