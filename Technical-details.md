@@ -12,7 +12,7 @@ Each device can be found using mDNS and filtering the service type to one of the
 - _netaudio-arc._udp
 - _netaudio-chan._udp
 
-Most of these describe the device, but `_netaudio-chan._udp` describes individual channels. It isn't present on all hardware. The ports listed by each service are described [here](https://www.audinate.com/learning/faqs/which-network-ports-does-dante-use).
+Most of these describe the device, but `_netaudio-chan._udp` describes individual channels. It isn't present on all hardware. The ports used by each service are described [here](https://www.audinate.com/learning/faqs/which-network-ports-does-dante-use).
 
 Some commmon examples of ports used are these:
 
