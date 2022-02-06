@@ -80,7 +80,7 @@ Without arguments, the device name will be reset:
 27ff000affff10010000
 ```
 
-To set a name, encode the value in hex.
+The device name can be up to 31 characters long. If a name is given that is over the maximum length it will still be set, but the result will be truncated. 
 
 ```
 a
@@ -90,8 +90,6 @@ a
 abcdefghijklmnopqrstuvwxyxABCDE
 27ff0028ffff10010000414141414141414141414141414141414141414141414141414141414100
 ```
-
-If a name is given that is over the maximum length of 31 characters the name will still be set, but will be truncated. 
 
 ### Channel name
 ### Encoding
