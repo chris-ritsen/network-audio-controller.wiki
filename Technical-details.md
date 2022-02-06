@@ -116,7 +116,6 @@ The response is nearly the same as the reqest, just shorter.
 | 28:32  | 0f4240 | 1000000 | Latency in nanoseconds, again |
 
 #### Examples
-
 Setting the latency to 1ms:
 ```
 27ff0028ffff1101000005038205002002110010830100248219830183028306000f4240000f4240
@@ -147,6 +146,9 @@ This request is done on port 8700. Possible values are:
 | 0:36 | | | Fixed string for this request; not really important  |
 | 36:40 | 02ee00 | 192000 | Sample rate in Hz |
 
+#### Response
+There is no response.
+
 #### Examples
 ```
 48kHz
@@ -155,8 +157,6 @@ ffff002803d40000525400c5c2710000417564696e6174650727008100000064000000010000bb80
 192kHz
 ffff002803d40000525400c5c2710000417564696e6174650727008100000064000000010002ee00
 ```
-#### Response
-There is no response.
 
 ## Reboot device
 ## Device information
