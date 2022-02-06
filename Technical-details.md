@@ -130,5 +130,5 @@ This command returns both the Tx and Rx channel counts, assuming the device is c
 | Position  | Example value | Purpose |
 | --- | --- | --- |
 | 6:8  | 1000 | Command ID  |
-| 13:14 | Rx channel count as 16-bit Big Endian |
-| 15:16 | Tx channel count as 16-bit Big Endian |
+| 13:14 | 0002 | Rx channel count as 16-bit Big Endian |
+| 15:16 | 0002 | Tx channel count as 16-bit Big Endian |
