@@ -62,10 +62,10 @@ Dante Controller doesn't actually have a feature to reset the device name beside
 #### Request 
 The service type is `_netaudio-arc._udp`
 
-| Position  | Example value | Purpose |
-| --- | --- | --- |
-| 6:8  | 1001 | Command ID  |
-| 10:-1  | 41 | Device name |
+| Position  | Hex value | Text value | Purpose |
+| --- | --- | --- | --- |
+| 6:8  | 1001 | | Command ID  |
+| 10:-1  | 41 | 'A' | Device name |
 
 #### Response
 The response is always the same:
@@ -100,18 +100,20 @@ abcdefghijklmnopqrstuvwxyxABCDE
 #### Request
 The service type is `_netaudio-arc._udp`
 
-| Position  | Example value | Purpose |
-| --- | --- | --- |
-| 6:8  | 1101 | Command ID  |
-| 32:36  | 1000000 | Latency in nanoseconds |
-| 36:40  | 1000000 | Latency in nanoseconds, again |
+| Position  | Hex value | Dec value | Purpose |
+| --- | --- | --- | --- |
+| 6:8  | 1101 | 4353 | Command ID  |
+| 32:36  | 0f4240 | 1000000 | Latency in nanoseconds |
+| 36:40  | 0f4240 | 1000000 | Latency in nanoseconds, again |
 
 #### Response
-| Position  | Example value | Purpose |
-| --- | --- | --- |
-| 6:8  | 1101 | Command ID  |
-| 24:28  | 1000000 | Latency in nanoseconds |
-| 28:32  | 1000000 | Latency in nanoseconds, again |
+The response is nearly the same as the reqest, just shorter.
+
+| Position  | Hex value | Dec value | Purpose |
+| --- | --- | --- | --- |
+| 6:8  | 1101 | 4353 | Command ID  |
+| 24:28  | 0f4240 | 1000000 | Latency in nanoseconds |
+| 28:32  | 0f4240 | 1000000 | Latency in nanoseconds, again |
 
 #### Examples
 
