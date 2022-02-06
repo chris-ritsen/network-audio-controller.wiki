@@ -63,7 +63,10 @@ Dante Controller doesn't actually have a feature to reset the device name beside
 | 10:-1  | 41 | Device name |
 
 Without arguments, the device name will be reset:
-```27ff000affff10010000```
+
+```
+27ff000affff10010000
+```
 
 To set a name, encode the value in hex.
 
