@@ -38,7 +38,7 @@ echo '27ff000affff10010000' | xxd -r -p | nc -N -w1 -u 192.168.1.42 4440 | xxd
 | --- | --- | --- |
 | 0  | 27 | Fixed value |
 | 1  | 29 | Some kind of sequence ID or program identifier. The same value will be returned in the reply. |
-| 2:3  | 000a | Double the length of the data being sent or returned. |
+| 2:3  | 000a | The data being sent or returned. in bytes |
 | 4:5 | ffff | Another sequence ID. This one is incremented for every request by Dante Controller. |
 | 6:7 | 1001 | Unique command ID. |
 | 8: | 0000 | Command arguments. Can be any length. The actual arguments begin after a "0000" separator. |
@@ -94,4 +94,34 @@ The response is always the same:
 ### Sample rate
 ## Reboot device
 ## Device information
-## Channel count
+### Channel count
+This command returns both the Tx and Rx channel counts, assuming the device is configured for a 48K sample rate. This can't be relied upon for the actual number of useable channels, as some devices limit the channels to less than the hardware supports. For example, the Shure AD4D is a wireless receiver that uses a [https://www.audinate.com/products/manufacturer-products/dante-brooklyn-ii](Dante Brooklyn II), which supports 64 channels yet it is only using two Tx channels and one Rx channel.
+```
+27ff000affff10000000
+
+0 Rx, 2 Tx 
+00000000: 27ff 002c ffff 1000 0001 05f9 0002 0000  '..,............
+00000010: 0000 0002 0000 0002 0000 0002 0001 0001  ................
+00000020: 0000 0000 0000 0000 0000 0000            ............
+
+128 Rx, 128 Tx
+00000000: 27ff 002c ffff 1000 0001 07f9 0080 0080  '..,............
+00000010: 0026 0008 0010 0020 0020 0100 0002 0002  .&..... . ......
+00000020: 0000 0000 0000 0000 0000 0000            ............
+
+fda1 Rx, 2 Tx out of 64 Rx, 
+00000000: 27ff 002c ffff 1000 0001 0ff9 0040 0001  '..,.........@..
+00000010: 0000 0040 0040 0010 0010 0080 0002 0001  ...@.@..........
+00000020: 0000 0000 0000 0000 0000 0000            ............
+```
+#### Request
+| Position  | Example value | Purpose |
+| --- | --- | --- |
+| 6:7  | 1000 | Command ID  |
+
+#### Response
+| Position  | Example value | Purpose |
+| --- | --- | --- |
+| 6:7  | 1000 | Command ID  |
+| 15:16 | Rx channel count |
+| 12:13 | Tx channel count |
