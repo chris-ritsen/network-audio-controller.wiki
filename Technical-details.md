@@ -94,7 +94,42 @@ abcdefghijklmnopqrstuvwxyxABCDE
 ### Channel name
 ### Encoding
 ### Gain level
+
 ### Latency
+#### Request
+The service type is `_netaudio-arc._udp`
+
+| Position  | Example value | Purpose |
+| --- | --- | --- |
+| 6:8  | 1101 | Command ID  |
+| 32:36  | 1000000 | Latency in nanoseconds |
+| 36:40  | 1000000 | Latency in nanoseconds, again |
+
+#### Response
+| Position  | Example value | Purpose |
+| --- | --- | --- |
+| 6:8  | 1101 | Command ID  |
+| 24:28  | 1000000 | Latency in nanoseconds |
+| 28:32  | 1000000 | Latency in nanoseconds, again |
+
+#### Examples
+
+Setting the latency to 1ms:
+```
+27ff0028ffff1101000005038205002002110010830100248219830183028306000f4240000f4240
+00000000: 27ff 0020 ffff 1101 0001 0303 8205 0018  '.. ............
+00000010: 0211 0010 8301 001c 000f 4240 000f 4240  ..........B@..B@
+
+```
+
+5ms:
+```
+27ff0028ffff1101000005038205002002110010830100248219830183028306004c4b40004c4b40
+00000000: 27ff 0020 ffff 1101 0001 0303 8205 0018  '.. ............
+00000010: 0211 0010 8301 001c 004c 4b40 004c 4b40  .........LK@.LK@
+
+```
+
 ### Sample rate
 ## Reboot device
 ## Device information
