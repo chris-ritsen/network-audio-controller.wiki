@@ -40,7 +40,7 @@ echo '27ff000affff10010000' | xxd -r -p | nc -N -w1 -u 192.168.1.42 4440 | xxd
 | 1  | 29 | Some kind of sequence ID or program identifier. The same value will be returned in the reply. |
 | 2:3  | 000a | Double the length of the data being sent or returned. |
 | 4:5 | ffff | Another sequence ID. This one is incremented for every request by Dante Controller. |
-| 6:7 | 1001 | Unique command ID |
+| 6:7 | 1001 | Unique command ID. |
 | 8: | 0000 | Command arguments. Can be any length. The actual arguments begin after a "0000" separator. |
 
 Dante Controller doesn't actually have a feature to reset the device name besides fully resetting the device. This was achived by sending the command to change the device name but without any value.
