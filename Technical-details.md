@@ -57,11 +57,23 @@ Dante Controller doesn't actually have a feature to reset the device name beside
 # Device controls
 ## Settings
 ### Device name
+
+#### Request 
+The service type is `_netaudio-arc._udp`
+
 | Position  | Example value | Purpose |
 | --- | --- | --- |
 | 6:7  | 1001 | Command ID  |
 | 10:-1  | 41 | Device name |
 
+#### Response
+The response is always the same:
+
+```
+27ff000affff10010001
+```
+
+#### Examples
 Without arguments, the device name will be reset:
 
 ```
@@ -81,12 +93,6 @@ abcdefghijklmnopqrstuvwxyxABCDE
 
 If a name is given that is over the maximum length of 31 characters the name will still be set, but will be truncated. 
 
-The response is always the same:
-
-```
-27ff000affff10010001
-```
-
 ### Channel name
 ### Encoding
 ### Gain level
@@ -96,6 +102,9 @@ The response is always the same:
 ## Device information
 ### Channel count
 This command returns both the Tx and Rx channel counts, assuming the device is configured for a 48K sample rate. This can't be relied upon for the actual number of useable channels, as some devices limit the channels to less than the hardware supports. For example, the [Shure AD4D](https://www.shure.com/en-US/products/wireless-systems/axient_digital/ad4d) is a wireless receiver that uses a [Dante Brooklyn II](https://www.audinate.com/products/manufacturer-products/dante-brooklyn-ii), which supports 64 channels yet it is only using two Tx channels and one Rx channel.
+
+The service type is `_netaudio-arc._udp`
+
 #### Request
 | Position  | Example value | Purpose |
 | --- | --- | --- |
