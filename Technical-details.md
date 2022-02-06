@@ -34,6 +34,8 @@ echo '27ff000affff10010000' | xxd -r -p | nc -N -w1 -u 192.168.1.42 4440 | xxd
 00000000: 27ff 000a ffff 1001 0001                 ')........
 ```
 
+The reply comes back with only the last byte changed to `01`.
+
 | Position  | Example value | Purpose|
 | --- | --- | --- |
 | 0  | 27 | Fixed value |
@@ -41,12 +43,9 @@ echo '27ff000affff10010000' | xxd -r -p | nc -N -w1 -u 192.168.1.42 4440 | xxd
 | 2:3  | 000a | Double the length of the data being sent or returned. |
 | 4:5 | ffff | Another sequence ID. This one is incremented for every request by Dante Controller. |
 | 6:7 | 1001 | Unique command |
-| 8: | 0001 | Command arguments. Can be any length. |
+| 8: | 0000 | Command arguments. Can be any length. The actual arguments begin after a "0000" separator. |
 
-## Sequence numbers
-## Command
-## Arguments
-## Length
+Dante Controller doesn't actually have a feature to reset the device name besides fully resetting the device. This was achived by sending the command to change the device name but without any value.
 
 # Receivers
 ## Paging results
@@ -60,6 +59,22 @@ echo '27ff000affff10010000' | xxd -r -p | nc -N -w1 -u 192.168.1.42 4440 | xxd
 # Device controls
 ## Settings
 ### Device name
+Without arguments, the device name will be reset:
+```27ff000affff10010000```
+
+To set a name, encode the value in hex.
+
+```
+a
+27ff000bffff100100004100
+```
+```
+abcdefghijklmnopqrstuvwxyxABCDE
+27ff0028ffff10010000414141414141414141414141414141414141414141414141414141414100
+```
+
+If a name is given that is over the maximum length of 31 characters the name will still be set, but will be truncated. 
+
 ### Channel name
 ### Encoding
 ### Gain level
