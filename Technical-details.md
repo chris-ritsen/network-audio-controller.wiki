@@ -33,11 +33,10 @@ Using openbsd-netcat, this command will reset the device name. Get the port from
 echo '27ff000affff10010000' | xxd -r -p | nc -N -w1 -u 192.168.1.42 4440 | xxd      
 00000000: 27ff 000a ffff 1001 0001                 ')........
 ```
-Possibly all commands on this service start with the value "27". The next byte is always given as "29" by Dante Controller, but it actually is just a value that gets. Next is a null byte,  
 
 | Position  | Example value | Purpose|
 | --- | --- | --- |
-| 0  | 27 | |
+| 0  | 27 | Fixed value |
 | 1  | 29 | Some kind of sequence ID or program identifier. The same value will be returned in the reply. |
 | 2:3  | 000a | Double the length of the data being sent or returned. |
 | 4:5 | ffff | Another sequence ID. This one is incremented for every request by Dante Controller. |
