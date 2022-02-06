@@ -67,6 +67,13 @@ Nothing stops you from making invalid connections that would normally be prohibi
 …
 ```
 #### Set the sample rate
+Specify the value in Hz.
+- 44100
+- 48000 
+- 88200
+- 96000
+- 176400
+- 192000
 ```
 ./network_audio_controller.py -d a32 --set-sample-rate 48000
 Setting sample rate of for "a32" 192.168.1.34 to 48000
