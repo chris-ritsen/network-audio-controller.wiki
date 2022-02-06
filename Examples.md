@@ -118,6 +118,16 @@ Setting latency of "a32" to 0.25
 Setting latency of "a32" to 10.0
 ```
 
+#### Set the device encoding
+- 16
+- 24
+- 32
+
+```
+./network_audio_controller.py -d lx-dante --set-encoding 32
+Setting encoding of "lx-dante" 192.168.1.39 to 32
+```
+
 #### JSON output
 ```
 ./network_audio_controller.py --json -d avio-usb-3
