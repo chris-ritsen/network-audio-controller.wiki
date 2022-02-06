@@ -95,7 +95,7 @@ The response is always the same:
 ## Reboot device
 ## Device information
 ### Channel count
-This command returns both the Tx and Rx channel counts, assuming the device is configured for a 48K sample rate. This can't be relied upon for the actual number of useable channels, as some devices limit the channels to less than the hardware supports. For example, the Shure AD4D is a wireless receiver that uses a [https://www.audinate.com/products/manufacturer-products/dante-brooklyn-ii](Dante Brooklyn II), which supports 64 channels yet it is only using two Tx channels and one Rx channel.
+This command returns both the Tx and Rx channel counts, assuming the device is configured for a 48K sample rate. This can't be relied upon for the actual number of useable channels, as some devices limit the channels to less than the hardware supports. For example, the Shure AD4D is a wireless receiver that uses a [Dante Brooklyn II](https://www.audinate.com/products/manufacturer-products/dante-brooklyn-ii), which supports 64 channels yet it is only using two Tx channels and one Rx channel.
 
 ```
 27ff000affff10000000
