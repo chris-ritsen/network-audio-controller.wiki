@@ -131,13 +131,20 @@ Setting the latency to 1ms:
 
 ### Sample rate
 #### Request
-This request is done on port 8700.
+This request is done on port 8700. Possible values are:
+
+- 44100
+- 48000
+- 88200
+- 96000
+- 176400
+- 192000
 
 | Position  | Example value | Purpose |
 | --- | --- | --- |
 | 0:36  | - | Fixed string for this request; not really important  |
-| 36:40  | 02ee00 | Sample rate in Hz
- |
+| 36:40  | 02ee00 | Sample rate in Hz |
+
 #### Examples
 ```
 48kHz
