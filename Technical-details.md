@@ -65,7 +65,7 @@ The service type is `_netaudio-arc._udp`
 | Position  | Hex value | Text value | Purpose |
 | --- | --- | --- | --- |
 | 6:8  | 1001 | | Command ID  |
-| 10:-1  | 41 | 'A' | Device name |
+| 10:-1  | 41 | A | Device name |
 
 #### Response
 The response is always the same:
