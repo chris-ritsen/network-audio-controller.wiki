@@ -66,6 +66,12 @@ Nothing stops you from making invalid connections that would normally be prohibi
 101@lx-dante -> 101@lx-dante
 …
 ```
+#### Set the sample rate
+```
+./network_audio_controller.py -d a32 --set-sample-rate 48000
+Setting sample rate of for "a32" 192.168.1.34 to 48000
+
+```
 
 #### Changing a channel name
 ```
