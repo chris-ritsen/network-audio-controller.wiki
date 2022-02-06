@@ -34,8 +34,6 @@ echo '27ff000affff10010000' | xxd -r -p | nc -N -w1 -u 192.168.1.42 4440 | xxd
 00000000: 27ff 000a ffff 1001 0001                 ')........
 ```
 
-The reply comes back with only the last byte changed to `01`.
-
 | Position  | Example value | Purpose|
 | --- | --- | --- |
 | 0  | 27 | Fixed value |
