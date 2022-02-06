@@ -83,7 +83,9 @@ If a name is given that is over the maximum length of 31 characters the name wil
 
 The response is always the same:
 
-```27ff000affff10010001```
+```
+27ff000affff10010001
+```
 
 ### Channel name
 ### Encoding
