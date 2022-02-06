@@ -100,6 +100,16 @@ Resetting device name for "DI box" 192.168.1.41
 DiNET-TX-8031d3
 ```
 
+#### Set the device latency
+Use a float representing the value in milliseconds. Custom values that don't appear in Dante Controller's interface seem to be allowed but will display a warning.
+```
+./network_audio_controller.py -d a32 --set-latency='0.25' 
+Setting latency of "a32" to 0.25
+
+./network_audio_controller.py -d a32 --set-latency='10'     
+Setting latency of "a32" to 10.0
+```
+
 #### JSON output
 ```
 ./network_audio_controller.py --json -d avio-usb-3
