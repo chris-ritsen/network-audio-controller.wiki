@@ -130,6 +130,25 @@ Setting the latency to 1ms:
 ```
 
 ### Sample rate
+#### Request
+This request is done on port 8700.
+
+| Position  | Example value | Purpose |
+| --- | --- | --- |
+| 0:36  | - | Fixed string for this request; not really important  |
+| 36:40  | 02ee00 | Sample rate in Hz
+ |
+#### Examples
+```
+48kHz
+ffff002803d40000525400c5c2710000417564696e6174650727008100000064000000010000bb80
+
+192kHz
+ffff002803d40000525400c5c2710000417564696e6174650727008100000064000000010002ee00
+```
+#### Response
+There is no response.
+
 ## Reboot device
 ## Device information
 ### Channel count
