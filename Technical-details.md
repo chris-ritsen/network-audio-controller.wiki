@@ -97,6 +97,19 @@ The response is always the same:
 ### Channel count
 This command returns both the Tx and Rx channel counts, assuming the device is configured for a 48K sample rate. This can't be relied upon for the actual number of useable channels, as some devices limit the channels to less than the hardware supports. For example, the [Shure AD4D](https://www.shure.com/en-US/products/wireless-systems/axient_digital/ad4d) is a wireless receiver that uses a [Dante Brooklyn II](https://www.audinate.com/products/manufacturer-products/dante-brooklyn-ii), which supports 64 channels yet it is only using two Tx channels and one Rx channel.
 
+#### Request
+| Position  | Example value | Purpose |
+| --- | --- | --- |
+| 6:8  | 1000 | Command ID  |
+
+#### Response
+| Position  | Example value | Purpose |
+| --- | --- | --- |
+| 6:8  | 1000 | Command ID  |
+| 13:14 | 0002 | Rx channel count as 16-bit Big Endian |
+| 15:16 | 0002 | Tx channel count as 16-bit Big Endian |
+
+#### Examples
 ```
 27ff000affff10000000
 
@@ -120,15 +133,3 @@ This command returns both the Tx and Rx channel counts, assuming the device is c
 00000010: 0000 0040 0040 0010 0010 0080 0002 0001  ...@.@..........
 00000020: 0000 0000 0000 0000 0000 0000            ............
 ```
-
-#### Request
-| Position  | Example value | Purpose |
-| --- | --- | --- |
-| 6:8  | 1000 | Command ID  |
-
-#### Response
-| Position  | Example value | Purpose |
-| --- | --- | --- |
-| 6:8  | 1000 | Command ID  |
-| 13:14 | 0002 | Rx channel count as 16-bit Big Endian |
-| 15:16 | 0002 | Tx channel count as 16-bit Big Endian |
