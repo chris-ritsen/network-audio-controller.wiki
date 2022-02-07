@@ -1,4 +1,4 @@
-#### List names of devices on the network
+##### List names of devices on the network
 ```
 ./network_audio_controller.py -l
 avio-usb
@@ -28,7 +28,7 @@ lx-dante
 #### Listing channels
 ```
 ./network_audio_controller.py -d avio-usb-3 -l --list-tx --list-rx
-avio-usb-3                                                        
+avio-usb-3
 1:Left
 2:Right
 1:Left
@@ -40,6 +40,7 @@ avio-usb-3
 ./network_audio_controller.py --list-subscriptions -d 192.168.1.43
 Left@avio-usb-3 -> 13@lx-dante
 Right@avio-usb-3 -> 13@lx-dante
+
 ```
 #### Remove a subscription
 ```
@@ -53,7 +54,7 @@ Right@avio-usb-3 -> 13@lx-dante
 ```
 
 #### Add a subscription
-If `--tx-device-name` is not specified, the same device as the one targetted by `-d` will be used. 
+If `--tx-device-name` is not specified, the same device as the one targeted by `-d` will be used.
 Nothing stops you from making invalid connections that would normally be prohibited by Dante Controller's interface.
 
 ```
@@ -66,10 +67,18 @@ Nothing stops you from making invalid connections that would normally be prohibi
 101@lx-dante -> 101@lx-dante
 …
 ```
+
+#### List device sample rate
+This feature is only partially implemented.
+```
+./network_audio_controller.py -d lx-dante --list-sample-rate
+48000
+```
+
 #### Set the sample rate
 Specify the value in Hz.
 - 44100
-- 48000 
+- 48000
 - 88200
 - 96000
 - 176400
@@ -87,14 +96,14 @@ Setting sample rate of "a32" 192.168.1.34 to 192000
 ./network_audio_controller.py -d avio-usb-3 --channel-type=rx --set-channel-name='Output 1' --channel-number 1
 Setting name of rx channel 1 for "avio-usb-3" 192.168.1.43 to Output 1
 
-./network_audio_controller.py -d avio-usb-3 --list-rx                                               
+./network_audio_controller.py -d avio-usb-3 --list-rx
 1:Output 1
 2:Right
 
-./network_audio_controller.py -d avio-usb-3 --channel-type=rx --reset-channel-name --channel-number 1 
+./network_audio_controller.py -d avio-usb-3 --channel-type=rx --reset-channel-name --channel-number 1
 Resetting name of rx channel 1 for "avio-usb-3" 192.168.1.43
 
-./network_audio_controller.py -d avio-usb-3 --list-rx                                                   
+./network_audio_controller.py -d avio-usb-3 --list-rx
 1:Left
 2:Right
 ```
@@ -102,26 +111,26 @@ Resetting name of rx channel 1 for "avio-usb-3" 192.168.1.43
 #### Changing the device name
 
 ```
-./network_audio_controller.py --set-device-name 'DI box' -d 192.168.1.41 
+./network_audio_controller.py --set-device-name 'DI box' -d 192.168.1.41
 Setting device name for "dinet-tx-1" 192.168.1.41 to DI box
 
-./network_audio_controller.py -l -d 192.168.1.41                        
+./network_audio_controller.py -l -d 192.168.1.41
 DI box
 
-./network_audio_controller.py --reset-device-name -d 192.168.1.41 
+./network_audio_controller.py --reset-device-name -d 192.168.1.41
 Resetting device name for "DI box" 192.168.1.41
 
-./network_audio_controller.py -l -d 192.168.1.41                 
+./network_audio_controller.py -l -d 192.168.1.41
 DiNET-TX-8031d3
 ```
 
 #### Set the device latency
 Use a float representing the value in milliseconds. Custom values that don't appear in Dante Controller's interface seem to be allowed but will display a warning.
 ```
-./network_audio_controller.py -d a32 --set-latency='0.25' 
+./network_audio_controller.py -d a32 --set-latency='0.25'
 Setting latency of "a32" to 0.25
 
-./network_audio_controller.py -d a32 --set-latency='10'     
+./network_audio_controller.py -d a32 --set-latency='10'
 Setting latency of "a32" to 10.0
 ```
 
@@ -146,7 +155,7 @@ AVIO Input devices have these levels:
 - 5: -10 dBV
 
 AVIO Output devices have these levels:
-- 1: +18 dBu                                                                                                                                                                                       
+- 1: +18 dBu
 - 2: +4 dBu
 - 3: +0 dBu
 - 4: 0 dBV
@@ -162,24 +171,26 @@ Setting gain level of "avio-output-2" 192.168.1.33 to +18 dBu on channel 1
 
 #### JSON output
 ```
-./network_audio_controller.py --json -d avio-usb-3
+./network_audio_controller.py --json -d avio-usb
 {
-  "ipv4": "192.168.1.43",
-  "name": "avio-usb-3",
+  "ipv4": "192.168.1.32",
+  "manufacturer": "Audinate",
+  "name": "avio-usb",
   "receivers": {
     "1": {
-      "name": "Left",
+      "name": "playback_1",
       "number": 1
     },
     "2": {
-      "name": "Right",
+      "name": "playback_2",
       "number": 2
     }
   },
-  "server_name": "AVIOUSB-510295.local.",
+  "sample_rate": 48000,
+  "server_name": "AVIOUSB-50368b.local.",
   "services": {
-    "avio-usb-3._netaudio-arc._udp.local.": {
-      "name": "avio-usb-3._netaudio-arc._udp.local.",
+    "avio-usb._netaudio-arc._udp.local.": {
+      "name": "avio-usb._netaudio-arc._udp.local.",
       "port": 4440,
       "properties": {
         "arcp_vers": "2.7.41",
@@ -191,17 +202,17 @@ Setting gain level of "avio-output-2" 192.168.1.33 to +18 dBu on channel 1
       },
       "type": "_netaudio-arc._udp.local."
     },
-    "avio-usb-3._netaudio-dbc._udp.local.": {
-      "name": "avio-usb-3._netaudio-dbc._udp.local.",
+    "avio-usb._netaudio-dbc._udp.local.": {
+      "name": "avio-usb._netaudio-dbc._udp.local.",
       "port": 4455,
       "properties": {},
       "type": "_netaudio-dbc._udp.local."
     },
-    "avio-usb-3._netaudio-cmc._udp.local.": {
-      "name": "avio-usb-3._netaudio-cmc._udp.local.",
+    "avio-usb._netaudio-cmc._udp.local.": {
+      "name": "avio-usb._netaudio-cmc._udp.local.",
       "port": 8800,
       "properties": {
-        "id": "001dc1fffe510295",
+        "id": "001dc1fffe50368b",
         "process": "0",
         "cmcp_vers": "1.2.0",
         "cmcp_min": "1.0.0",
@@ -215,8 +226,12 @@ Setting gain level of "avio-output-2" 192.168.1.33 to +18 dBu on channel 1
   },
   "subscriptions": [
     [
-      "Left@avio-usb-3",
-      "125@lx-dante"
+      "playback_1@avio-usb",
+      "13@lx-dante"
+    ],
+    [
+      "playback_2@avio-usb",
+      "13@lx-dante"
     ]
   ],
   "transmitters": {
