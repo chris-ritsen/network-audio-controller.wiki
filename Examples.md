@@ -140,7 +140,7 @@ This only works with Audinate AVIO Input or Output devices.
 
 AVIO Input devices have these levels:
 - 1: +24 dBu
-- 2: +4dBu'
+- 2: +4dBu
 - 3: +0 dBu
 - 4: 0 dBV
 - 5: -10 dBV
