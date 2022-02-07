@@ -187,8 +187,8 @@ The response data contains additional values that don't have a clear purpose yet
 | Position  | Hex value | Dec value | Purpose |
 | --- | --- | --- | --- |
 | 6:8  | 1000 | 4096 | Command ID  |
-| 13:14 | 0080 | 128 | Rx channel count as 16-bit Big Endian |
-| 15:16 | 0040 | 64 | Tx channel count as 16-bit Big Endian |
+| 13:14 | 0080 | 128 | Rx channel count (Big Endian) |
+| 15:16 | 0040 | 64 | Tx channel count as (Big Endian) |
 
 #### Examples
 ```
