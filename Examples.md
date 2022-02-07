@@ -138,6 +138,20 @@ Setting encoding of "lx-dante" 192.168.1.39 to 32
 #### Set AVIO gain level
 This only works with Audinate AVIO Input or Output devices.
 
+AVIO Input devices have these levels:
+- 1: +24 dBu
+- 2: +4dBu'
+- 3: +0 dBu
+- 4: 0 dBV
+- 5: -10 dBV
+
+AVIO Output devices have these levels:
+- 1: +18 dBu                                                                                                                                                                                       
+- 2: +4 dBu
+- 3: +0 dBu
+- 4: 0 dBV
+- 5: -10 dBV
+
 ```
 ./network_audio_controller.py --channel-number 1 --set-gain-level 5 -d avio-input-2
 Setting gain level of "avio-input-2" 192.168.1.42 to -10 dBV on channel 1
