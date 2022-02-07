@@ -136,7 +136,7 @@ Setting encoding of "lx-dante" 192.168.1.39 to 32
 ```
 
 #### Set AVIO gain level
-This only works with Audinate AVIO Input or Output devices.
+This only works with [Audinate AVIO](https://www.audinate.com/products/devices/dante-avio) analog input or output devices.
 
 AVIO Input devices have these levels:
 - 1: +24 dBu
