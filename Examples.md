@@ -135,6 +135,17 @@ Setting latency of "a32" to 10.0
 Setting encoding of "lx-dante" 192.168.1.39 to 32
 ```
 
+#### Set AVIO gain level
+This only works with Audinate AVIO Input or Output devices.
+
+```
+./network_audio_controller.py --channel-number 1 --set-gain-level 5 -d avio-input-2
+Setting gain level of "avio-input-2" 192.168.1.42 to -10 dBV on channel 1
+
+./network_audio_controller.py --channel-number 1 --set-gain-level 1 -d avio-output-2
+Setting gain level of "avio-output-2" 192.168.1.33 to +18 dBu on channel 1
+```
+
 #### JSON output
 ```
 ./network_audio_controller.py --json -d avio-usb-3
