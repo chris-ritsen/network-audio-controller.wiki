@@ -48,7 +48,7 @@ echo '27ff000affff10010000' | xxd -r -p | nc -N -w1 -u 192.168.1.42 4440 | xxd
 
 | Position  | Example value | Purpose |
 | --- | --- | --- |
-| 0:1  | 27 | Fixed value |
+| 0:1  | 27 | Fixed value. |
 | 1:2  | 29 | Some kind of sequence ID or program identifier. The same value will be returned in the reply. |
 | 2:4  | 000a | The length of the data being sent or returned in bytes. It's important to get this correct. |
 | 4:6 | ffff | Another sequence ID. This one is incremented for every request by Dante Controller. |
