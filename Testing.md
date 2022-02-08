@@ -16,4 +16,4 @@ The following devices and environments have been tested with this software.
 #### Operating Systems
 - [Arch Linux](https://archlinux.org)
 - macOS 12
-- Windows 10 (native and WSL)
+- Windows 10 (native and [WSL](https://ubuntu.com/wsl))
