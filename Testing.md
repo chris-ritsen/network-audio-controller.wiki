@@ -9,11 +9,11 @@ The following devices and environments have been tested with this software.
 - [Ferrofish A32 Dante](https://ferrofish-usa.com/a32_dante_analog_to_madi_adat_dante_converter/)
 - [Shure AD4D](https://www.shure.com/en-US/products/wireless-systems/axient_digital/ad4d)
 
-#### Software Dante devices:
+#### Software Dante devices
 - [Dante Via](https://www.audinate.com/products/software/dante-via)
 - [Dante Virtual Soundcard](https://www.audinate.com/products/software/dante-virtual-soundcard)
 
-#### Operating Systems:
+#### Operating Systems
 - Arch Linux
 - macOS 12
 - Windows 10 (native and WSL)
