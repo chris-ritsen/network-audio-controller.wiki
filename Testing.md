@@ -1,3 +1,5 @@
+The following devices and environments have been tested with this software.
+
 Hardware Dante devices:
 - [Audinate AVIO Analog Input 2ch](https://www.audinate.com/products/devices/dante-avio)
 - [Audinate AVIO Analog Output 2ch](https://www.audinate.com/products/devices/dante-avio)
@@ -11,7 +13,7 @@ Software Dante devices:
 - [Dante Via](https://www.audinate.com/products/software/dante-via)
 - [Dante Virtual Soundcard](https://www.audinate.com/products/software/dante-virtual-soundcard)
 
-Operating Systems and environments:
+Operating Systems:
 - Arch Linux
 - macOS 12
 - Windows 10 (native and WSL)
