@@ -198,6 +198,7 @@ Setting gain level of avio-output-2 192.168.1.33 to +18 dBu on channel 1
 ./network_audio_controller.py --json -d avio-usb
 {
   "ipv4": "192.168.1.32",
+  "mac_address": "001dc1fffe50368b",
   "manufacturer": "Audinate",
   "name": "avio-usb",
   "receivers": {
