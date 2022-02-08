@@ -69,7 +69,6 @@ Nothing stops you from making invalid connections that would normally be prohibi
 ```
 
 #### List device sample rate
-This feature is only partially implemented.
 ```
 ./network_audio_controller.py -d lx-dante --list-sample-rate
 48000
