@@ -1,6 +1,8 @@
 ##### List names and/or addresses of devices on the network
 ```
 ./network_audio_controller.py -l
+avio-input-2
+avio-output-2
 avio-usb
 avio-usb-2
 avio-usb-3
