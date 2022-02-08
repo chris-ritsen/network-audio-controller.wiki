@@ -14,6 +14,6 @@ The following devices and environments have been tested with this software.
 - [Dante Virtual Soundcard](https://www.audinate.com/products/software/dante-virtual-soundcard)
 
 #### Operating Systems
-- Arch Linux
+- [Arch Linux](https://archlinux.org)
 - macOS 12
 - Windows 10 (native and WSL)
