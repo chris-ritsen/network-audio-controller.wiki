@@ -1,4 +1,4 @@
-##### List names and/or addresses of devices on the network
+#### List names and/or addresses of devices on the network
 ```
 ./network_audio_controller.py -l
 avio-input-2
@@ -31,7 +31,7 @@ lx-dante 192.168.1.39
 macbook 192.168.1.115
 ```
 
-##### mDNS timeout
+#### mDNS timeout
 Use `-w` to set the mDNS timeout. If it's too short, there won't be enough time to find all of the devices. Setting it to a very long value will allow monitoring of device name changes or otherwise appearing/disappearing from the network.
 
 ```
@@ -41,7 +41,7 @@ avio-usb-3
 dinet-tx-1
 ```
 
-##### Find the name of a device by network address
+#### Find the name of a device by network address
 ```
 ./network_audio_controller.py -l -d 192.168.1.39
 lx-dante
