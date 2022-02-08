@@ -87,23 +87,23 @@ Specify the value in Hz.
 - 192000
 ```
 ./network_audio_controller.py -d a32 --set-sample-rate 48000
-Setting sample rate of "a32" 192.168.1.34 to 48000
+Setting sample rate of a32 192.168.1.34 to 48000
 
 ./network_audio_controller.py -d a32 --set-sample-rate 192000
-Setting sample rate of "a32" 192.168.1.34 to 192000
+Setting sample rate of a32 192.168.1.34 to 192000
 ```
 
 #### Changing a channel name
 ```
 ./network_audio_controller.py -d avio-usb-3 --channel-type=rx --set-channel-name='Output 1' --channel-number 1
-Setting name of rx channel 1 for "avio-usb-3" 192.168.1.43 to Output 1
+Setting name of rx channel 1 for avio-usb-3 192.168.1.43 to Output 1
 
 ./network_audio_controller.py -d avio-usb-3 --list-rx
 1:Output 1
 2:Right
 
 ./network_audio_controller.py -d avio-usb-3 --channel-type=rx --reset-channel-name --channel-number 1
-Resetting name of rx channel 1 for "avio-usb-3" 192.168.1.43
+Resetting name of rx channel 1 for avio-usb-3 192.168.1.43
 
 ./network_audio_controller.py -d avio-usb-3 --list-rx
 1:Left
@@ -114,13 +114,13 @@ Resetting name of rx channel 1 for "avio-usb-3" 192.168.1.43
 
 ```
 ./network_audio_controller.py --set-device-name 'DI box' -d 192.168.1.41
-Setting device name for "dinet-tx-1" 192.168.1.41 to DI box
+Setting device name for dinet-tx-1 192.168.1.41 to DI box
 
 ./network_audio_controller.py -l -d 192.168.1.41
 DI box
 
 ./network_audio_controller.py --reset-device-name -d 192.168.1.41
-Resetting device name for "DI box" 192.168.1.41
+Resetting device name for DI box 192.168.1.41
 
 ./network_audio_controller.py -l -d 192.168.1.41
 DiNET-TX-8031d3
@@ -130,10 +130,10 @@ DiNET-TX-8031d3
 Use a float representing the value in milliseconds. Custom values that don't appear in Dante Controller's interface seem to be allowed but will display a warning.
 ```
 ./network_audio_controller.py -d a32 --set-latency='0.25'
-Setting latency of "a32" to 0.25
+Setting latency of a32 to 0.25
 
 ./network_audio_controller.py -d a32 --set-latency='10'
-Setting latency of "a32" to 10.0
+Setting latency of a32 to 10.0
 ```
 
 #### Set the device encoding
@@ -143,7 +143,7 @@ Setting latency of "a32" to 10.0
 
 ```
 ./network_audio_controller.py -d lx-dante --set-encoding 32
-Setting encoding of "lx-dante" 192.168.1.39 to 32
+Setting encoding of lx-dante 192.168.1.39 to 32
 ```
 
 #### Set AVIO gain level
@@ -165,10 +165,10 @@ AVIO Output devices have these levels:
 
 ```
 ./network_audio_controller.py --channel-number 1 --set-gain-level 5 -d avio-input-2
-Setting gain level of "avio-input-2" 192.168.1.42 to -10 dBV on channel 1
+Setting gain level of avio-input-2 192.168.1.42 to -10 dBV on channel 1
 
 ./network_audio_controller.py --channel-number 1 --set-gain-level 1 -d avio-output-2
-Setting gain level of "avio-output-2" 192.168.1.33 to +18 dBu on channel 1
+Setting gain level of avio-output-2 192.168.1.33 to +18 dBu on channel 1
 ```
 
 #### JSON output
