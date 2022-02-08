@@ -1,6 +1,6 @@
 The following devices and environments have been tested with this software.
 
-Hardware Dante devices:
+#### Hardware Dante devices
 - [Audinate AVIO Analog Input 2ch](https://www.audinate.com/products/devices/dante-avio)
 - [Audinate AVIO Analog Output 2ch](https://www.audinate.com/products/devices/dante-avio)
 - [Audinate AVIO USB](https://www.audinate.com/products/devices/dante-avio)
@@ -9,11 +9,11 @@ Hardware Dante devices:
 - [Ferrofish A32 Dante](https://ferrofish-usa.com/a32_dante_analog_to_madi_adat_dante_converter/)
 - [Shure AD4D](https://www.shure.com/en-US/products/wireless-systems/axient_digital/ad4d)
 
-Software Dante devices:
+#### Software Dante devices:
 - [Dante Via](https://www.audinate.com/products/software/dante-via)
 - [Dante Virtual Soundcard](https://www.audinate.com/products/software/dante-virtual-soundcard)
 
-Operating Systems:
+#### Operating Systems:
 - Arch Linux
 - macOS 12
 - Windows 10 (native and WSL)
