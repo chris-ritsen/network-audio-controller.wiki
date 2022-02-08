@@ -1,4 +1,4 @@
-##### List names of devices on the network
+##### List names and/or addresses of devices on the network
 ```
 ./network_audio_controller.py -l
 avio-usb
@@ -7,6 +7,26 @@ avio-usb-3
 dinet-tx-1
 lx-dante
 macbook
+
+./network_audio_controller.py -a 
+192.168.1.42
+192.168.1.33
+192.168.1.32
+192.168.1.36
+192.168.1.43
+192.168.1.41
+192.168.1.39
+192.168.1.115
+
+./network_audio_controller.py -la
+avio-input-2 192.168.1.42
+avio-output-2 192.168.1.33
+avio-usb 192.168.1.32
+avio-usb-2 192.168.1.36
+avio-usb-3 192.168.1.43
+dinet-tx-1 192.168.1.41
+lx-dante 192.168.1.39
+macbook 192.168.1.115
 ```
 
 ##### mDNS timeout
