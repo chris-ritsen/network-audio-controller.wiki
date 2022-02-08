@@ -40,8 +40,8 @@ avio-usb-3
 ./network_audio_controller.py --list-subscriptions -d 192.168.1.43
 Left@avio-usb-3 -> 13@lx-dante
 Right@avio-usb-3 -> 13@lx-dante
-
 ```
+
 #### Remove a subscription
 ```
 ./network_audio_controller.py -d lx-dante --remove-subscription='100'
