@@ -71,6 +71,7 @@ Nothing stops you from making invalid connections that would normally be prohibi
 #### List device sample rate
 ```
 ./network_audio_controller.py -l --list-sample-rate
+avio-usb
 48000
 lx-dante
 192000
