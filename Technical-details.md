@@ -4,17 +4,6 @@ Right now, I'm implementing this in python as an excuse to learn more about the 
 
 The initial efforts for this project were originally documented on a [gearspace discussion](https://gearspace.com/board/music-computers/1221989-dante-routing-without-dante-controller-possible.html). 
 
-This software has been tested with the following hardware and virtual devices:
-- [Audinate AVIO Analog Input 2ch](https://www.audinate.com/products/devices/dante-avio)
-- [Audinate AVIO Analog Output 2ch](https://www.audinate.com/products/devices/dante-avio)
-- [Audinate AVIO USB](https://www.audinate.com/products/devices/dante-avio)
-- [Dante Via](https://www.audinate.com/products/software/dante-via)
-- [Dante Virtual Soundcard](https://www.audinate.com/products/software/dante-virtual-soundcard)
-- [Digigram LX-DANTE](https://www.digigram.com/production-and-sound-cards/lx-dante-ip-audio-network-multichannel-sound-card/)
-- [DiNET DAN-TX](https://www.radialeng.com/product/dinet-dan-tx)
-- [Ferrofish A32 Dante](https://ferrofish-usa.com/a32_dante_analog_to_madi_adat_dante_converter/)
-- [Shure AD4D](https://www.shure.com/en-US/products/wireless-systems/axient_digital/ad4d)
-
 # mDNS services and ports
 Each device can be found using mDNS and filtering the service type to one of the following:
 
