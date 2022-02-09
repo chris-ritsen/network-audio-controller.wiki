@@ -47,6 +47,14 @@ dinet-tx-1
 lx-dante
 ```
 
+#### Identify device
+This flashes a red LED on the network port, if the device supports this.
+```
+./network_audio_controller.py -d 192.168.1.42 --identify
+8 devices found
+Identifying avio-input-2 192.168.1.42
+```
+
 #### Listing channels
 ```
 ./network_audio_controller.py -d avio-usb-3 -l --list-tx --list-rx
