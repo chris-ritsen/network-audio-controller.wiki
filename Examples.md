@@ -47,7 +47,7 @@ dinet-tx-1
 lx-dante
 ```
 
-#### Identify device
+#### Identify a device
 This flashes a red LED on the network port, if the device supports this.
 ```
 ./network_audio_controller.py -d 192.168.1.42 --identify
