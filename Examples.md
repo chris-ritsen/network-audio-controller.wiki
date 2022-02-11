@@ -55,7 +55,7 @@ Rx channels:
 9:09 [127]
 10:10 [148]
 
-./network_audio_controller.py --list-volume -la  --list-rx --list-tx -d ad4d    
+./network_audio_controller.py --list-volume -la --list-rx --list-tx -d ad4d    
 10 devices found                                                            
 ad4d 192.168.1.37
 Rx channels:
