@@ -41,6 +41,21 @@ avio-usb-3
 dinet-tx-1
 ```
 
+#### List channel volume levels
+The command used to get the volume levels isn't supported on all Dante devices. If available, the volume levels will be shown with the channels name and number.  Lower values are louder (with 1 being the lowest it will go). A value of 254 indicates no signal (even if it is subscribed to something). 
+```
+./network_audio_controller.py --list-volume -d lx-dante -la --list-rx
+8 devices found
+lx-dante 192.168.1.39
+Rx channels:
+1:01
+2:02
+…
+8:08
+9:09 [127]
+10:10 [148]
+```
+
 #### Find the name of a device by network address
 ```
 ./network_audio_controller.py -l -d 192.168.1.39
