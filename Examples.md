@@ -54,6 +54,15 @@ Rx channels:
 8:08
 9:09 [127]
 10:10 [148]
+
+./network_audio_controller.py --list-volume -la  --list-rx --list-tx -d ad4d    
+10 devices found                                                            
+ad4d 192.168.1.37
+Rx channels:
+1:Rx Listen [58]
+Tx channels:
+1:01
+2:02 [58]
 ```
 
 #### Find the name of a device by network address
