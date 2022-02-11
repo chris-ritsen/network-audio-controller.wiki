@@ -42,7 +42,7 @@ dinet-tx-1
 ```
 
 #### List channel volume levels
-The command used to get the volume levels isn't supported on all Dante devices. If available, the volume levels will be shown with the channels name and number.  Lower values are louder (with 1 being the lowest it will go). A value of 254 indicates no signal (even if it is subscribed to something). 
+The command used to get the volume levels isn't supported on all Dante devices. If available, the volume levels will be shown with the channels name and number.  Lower values are louder, with 1 being the lowest possible value. A value of 254 indicates no signal (even if it is subscribed to something). 
 ```
 ./network_audio_controller.py --list-volume -d lx-dante -la --list-rx
 8 devices found
