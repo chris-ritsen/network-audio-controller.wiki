@@ -1,6 +1,6 @@
 #### List names and/or addresses of devices on the network
 ```
-./network_audio_controller.py -l
+python -m netaudio -l
 avio-input-2
 avio-output-2
 avio-usb
@@ -10,7 +10,7 @@ dinet-tx-1
 lx-dante
 macbook
 
-./network_audio_controller.py -a 
+python -m netaudio -a 
 192.168.1.42
 192.168.1.33
 192.168.1.32
@@ -20,7 +20,7 @@ macbook
 192.168.1.39
 192.168.1.115
 
-./network_audio_controller.py -la
+python -m netaudio -la
 avio-input-2 192.168.1.42
 avio-output-2 192.168.1.33
 avio-usb 192.168.1.32
@@ -35,7 +35,7 @@ macbook 192.168.1.115
 Use `-w` to set the mDNS timeout. If it's too short, there won't be enough time to find all of the devices. Setting it to a very long value will allow monitoring of device name changes or otherwise appearing/disappearing from the network.
 
 ```
-./network_audio_controller.py -l -w 0.01
+python -m netaudio -l -w 0.01
 avio-usb-2
 avio-usb-3
 dinet-tx-1
@@ -44,7 +44,7 @@ dinet-tx-1
 #### List channel volume levels
 The command used to get the volume levels isn't supported on all Dante devices. If available, the volume levels will be shown with the channels name and number.  Lower values are louder, with 1 being the lowest possible value. A value of 254 indicates no signal (even if it is subscribed to something). 
 ```
-./network_audio_controller.py --list-volume -d lx-dante -la --list-rx
+python -m netaudio --list-volume -d lx-dante -la --list-rx
 8 devices found
 lx-dante 192.168.1.39
 Rx channels:
@@ -55,7 +55,7 @@ Rx channels:
 9:09 [127]
 10:10 [148]
 
-./network_audio_controller.py --list-volume -la --list-rx --list-tx -d ad4d    
+python -m netaudio --list-volume -la --list-rx --list-tx -d ad4d    
 10 devices found                                                            
 ad4d 192.168.1.37
 Rx channels:
@@ -67,21 +67,21 @@ Tx channels:
 
 #### Find the name of a device by network address
 ```
-./network_audio_controller.py -l -d 192.168.1.39
+python -m netaudio -l -d 192.168.1.39
 lx-dante
 ```
 
 #### Identify a device
 This flashes a red LED on the network port, if the device supports this.
 ```
-./network_audio_controller.py -d 192.168.1.42 --identify
+python -m netaudio -d 192.168.1.42 --identify
 8 devices found
 Identifying avio-input-2 192.168.1.42
 ```
 
 #### Listing channels
 ```
-./network_audio_controller.py -d avio-usb-3 -l --list-tx --list-rx
+python -m netaudio -d avio-usb-3 -l --list-tx --list-rx
 avio-usb-3
 1:Left
 2:Right
@@ -91,19 +91,19 @@ avio-usb-3
 
 #### Listing subscriptions
 ```
-./network_audio_controller.py --list-subscriptions -d 192.168.1.43
-Left@avio-usb-3 -> 13@lx-dante
-Right@avio-usb-3 -> 13@lx-dante
+python -m netaudio --list-subscriptions -d 192.168.1.43
+Left@avio-usb-3 <- 13@lx-dante
+Right@avio-usb-3 <- 13@lx-dante
 ```
 
 #### Remove a subscription
 ```
-./network_audio_controller.py -d lx-dante --remove-subscription='100'
+python -m netaudio -d lx-dante --remove-subscription='100'
 
-./network_audio_controller.py -d lx-dante --list-subscriptions
+python -m netaudio -d lx-dante --list-subscriptions
 …
-99@lx-dante -> 99@lx-dante
-101@lx-dante -> 101@lx-dante
+99@lx-dante <- 99@lx-dante
+101@lx-dante <- 101@lx-dante
 …
 ```
 
@@ -112,19 +112,19 @@ If `--tx-device-name` is not specified, the same device as the one targeted by `
 Nothing stops you from making invalid connections that would normally be prohibited by Dante Controller's interface.
 
 ```
-./network_audio_controller.py -d lx-dante --add-subscription='100' --tx-channel-name='100' --tx-device-name='lx-dante'
+python -m netaudio -d lx-dante --add-subscription='100' --tx-channel-name='100' --tx-device-name='lx-dante'
 
-./network_audio_controller.py -d lx-dante --list-subscriptions
+python -m netaudio -d lx-dante --list-subscriptions
 …
-99@lx-dante -> 99@lx-dante
-100@lx-dante -> 100@lx-dante
-101@lx-dante -> 101@lx-dante
+99@lx-dante <- 99@lx-dante
+100@lx-dante <- 100@lx-dante
+101@lx-dante <- 101@lx-dante
 …
 ```
 
 #### List device sample rate
 ```
-./network_audio_controller.py -l --list-sample-rate
+python -m netaudio -l --list-sample-rate
 avio-usb
 48000
 lx-dante
@@ -140,26 +140,26 @@ Specify the value in Hz.
 - 176400
 - 192000
 ```
-./network_audio_controller.py -d a32 --set-sample-rate 48000
+python -m netaudio -d a32 --set-sample-rate 48000
 Setting sample rate of a32 192.168.1.34 to 48000
 
-./network_audio_controller.py -d a32 --set-sample-rate 192000
+python -m netaudio -d a32 --set-sample-rate 192000
 Setting sample rate of a32 192.168.1.34 to 192000
 ```
 
 #### Changing a channel name
 ```
-./network_audio_controller.py -d avio-usb-3 --channel-type=rx --set-channel-name='Output 1' --channel-number 1
+python -m netaudio -d avio-usb-3 --channel-type=rx --set-channel-name='Output 1' --channel-number 1
 Setting name of rx channel 1 for avio-usb-3 192.168.1.43 to Output 1
 
-./network_audio_controller.py -d avio-usb-3 --list-rx
+python -m netaudio -d avio-usb-3 --list-rx
 1:Output 1
 2:Right
 
-./network_audio_controller.py -d avio-usb-3 --channel-type=rx --reset-channel-name --channel-number 1
+python -m netaudio -d avio-usb-3 --channel-type=rx --reset-channel-name --channel-number 1
 Resetting name of rx channel 1 for avio-usb-3 192.168.1.43
 
-./network_audio_controller.py -d avio-usb-3 --list-rx
+python -m netaudio -d avio-usb-3 --list-rx
 1:Left
 2:Right
 ```
@@ -167,26 +167,26 @@ Resetting name of rx channel 1 for avio-usb-3 192.168.1.43
 #### Changing the device name
 
 ```
-./network_audio_controller.py --set-device-name 'DI box' -d 192.168.1.41
+python -m netaudio --set-device-name 'DI box' -d 192.168.1.41
 Setting device name for dinet-tx-1 192.168.1.41 to DI box
 
-./network_audio_controller.py -l -d 192.168.1.41
+python -m netaudio -l -d 192.168.1.41
 DI box
 
-./network_audio_controller.py --reset-device-name -d 192.168.1.41
+python -m netaudio --reset-device-name -d 192.168.1.41
 Resetting device name for DI box 192.168.1.41
 
-./network_audio_controller.py -l -d 192.168.1.41
+python -m netaudio -l -d 192.168.1.41
 DiNET-TX-8031d3
 ```
 
 #### Set the device latency
 Use a float representing the value in milliseconds. Custom values that don't appear in Dante Controller's interface seem to be allowed but will display a warning.
 ```
-./network_audio_controller.py -d a32 --set-latency='0.25'
+python -m netaudio -d a32 --set-latency='0.25'
 Setting latency of a32 to 0.25
 
-./network_audio_controller.py -d a32 --set-latency='10'
+python -m netaudio -d a32 --set-latency='10'
 Setting latency of a32 to 10.0
 ```
 
@@ -196,7 +196,7 @@ Setting latency of a32 to 10.0
 - 32
 
 ```
-./network_audio_controller.py -d lx-dante --set-encoding 32
+python -m netaudio -d lx-dante --set-encoding 32
 Setting encoding of lx-dante 192.168.1.39 to 32
 ```
 
@@ -218,16 +218,16 @@ AVIO Output devices have these levels:
 - 5: -10 dBV
 
 ```
-./network_audio_controller.py --channel-number 1 --set-gain-level 5 -d avio-input-2
+python -m netaudio --channel-number 1 --set-gain-level 5 -d avio-input-2
 Setting gain level of avio-input-2 192.168.1.42 to -10 dBV on channel 1
 
-./network_audio_controller.py --channel-number 1 --set-gain-level 1 -d avio-output-2
+python -m netaudio --channel-number 1 --set-gain-level 1 -d avio-output-2
 Setting gain level of avio-output-2 192.168.1.33 to +18 dBu on channel 1
 ```
 
 #### JSON output
 ```
-./network_audio_controller.py --json -d avio-usb
+python -m netaudio --json -d avio-usb
 {
   "ipv4": "192.168.1.32",
   "mac_address": "001dc1fffe50368b",
