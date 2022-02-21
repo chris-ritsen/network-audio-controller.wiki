@@ -1,106 +1,88 @@
-#### List names and/or addresses of devices on the network
+#### List names of devices on the network
 ```
-python -m netaudio -l
-avio-input-2
-avio-output-2
+dinet-tx-1
 avio-usb
-avio-usb-2
+avio-output-2
+avio-input-2
 avio-usb-3
-dinet-tx-1
-lx-dante
-macbook
-
-python -m netaudio -a 
-192.168.1.42
-192.168.1.33
-192.168.1.32
-192.168.1.36
-192.168.1.43
-192.168.1.41
-192.168.1.39
-192.168.1.115
-
-python -m netaudio -la
-avio-input-2 192.168.1.42
-avio-output-2 192.168.1.33
-avio-usb 192.168.1.32
-avio-usb-2 192.168.1.36
-avio-usb-3 192.168.1.43
-dinet-tx-1 192.168.1.41
-lx-dante 192.168.1.39
-macbook 192.168.1.115
-```
-
-#### mDNS timeout
-Use `-w` to set the mDNS timeout. If it's too short, there won't be enough time to find all of the devices. Setting it to a very long value will allow monitoring of device name changes or otherwise appearing/disappearing from the network.
-
-```
-python -m netaudio -l -w 0.01
 avio-usb-2
-avio-usb-3
-dinet-tx-1
-```
-
-#### List channel volume levels
-The command used to get the volume levels isn't supported on all Dante devices. If available, the volume levels will be shown with the channels name and number.  Lower values are louder, with 1 being the lowest possible value. A value of 254 indicates no signal (even if it is subscribed to something). 
-```
-python -m netaudio --list-volume -d lx-dante -la --list-rx
-8 devices found
-lx-dante 192.168.1.39
-Rx channels:
-1:01
-2:02
-…
-8:08
-9:09 [127]
-10:10 [148]
-
-python -m netaudio --list-volume -la --list-rx --list-tx -d ad4d    
-10 devices found                                                            
-ad4d 192.168.1.37
-Rx channels:
-1:Rx Listen [58]
-Tx channels:
-1:01
-2:02 [58]
-```
-
-#### Find the name of a device by network address
-```
-python -m netaudio -l -d 192.168.1.39
 lx-dante
 ```
 
 #### Identify a device
 This flashes a red LED on the network port, if the device supports this.
 ```
-python -m netaudio -d 192.168.1.42 --identify
-8 devices found
-Identifying avio-input-2 192.168.1.42
+netaudio device --identify --name avio-input-2
 ```
 
 #### Listing channels
 ```
-python -m netaudio -d avio-usb-3 -l --list-tx --list-rx
+netaudio channel list
+avio-input-2
+tx channels
+1:CH1
+2:CH2
+
+avio-output-2
+rx channels
+1:CH1
+2:CH2
+
+avio-usb
+tx channels
+1:Left
+2:Right
+
+rx channels
+1:playback_1
+2:playback_2
+
+avio-usb-2
+tx channels
+1:Left
+2:Right
+
+rx channels
+1:playback_1
+2:playback_2
+
 avio-usb-3
+tx channels
 1:Left
 2:Right
+
+rx channels
 1:Left
 2:Right
+
+dinet-tx-1
+tx channels
+1:01
+2:02
 ```
 
 #### Listing subscriptions
 ```
-python -m netaudio --list-subscriptions -d 192.168.1.43
-Left@avio-usb-3 <- 13@lx-dante
-Right@avio-usb-3 <- 13@lx-dante
+netaudio subscription list
+01@lx-dante <- 01@ad4d [Subscription unresolved]
+02@lx-dante <- 02@ad4d [Subscription unresolved]
+03@lx-dante <- Output 18@a32 [Subscription unresolved]
+04@lx-dante <- Output 17@a32 [Subscription unresolved]
+05@lx-dante <- Output 19@a32 [Subscription unresolved]
+06@lx-dante <- Output 20@a32 [Subscription unresolved]
+07@lx-dante <- Left@avio-usb [Connected (Unicast)]
+08@lx-dante <- Right@avio-usb [Connected (Unicast)]
+09@lx-dante <- 01@dinet-tx-1 [Connected (Unicast)]
+10@lx-dante <- 02@dinet-tx-1 [Connected (Unicast)]
+11@lx-dante <- Left@avio-usb-2 [Connected (Unicast)]
+12@lx-dante <- Right@avio-usb-2 [Connected (Unicast)]
+13@lx-dante <- 13@lx-dante [Subscribed to own signal]
+14@lx-dante <- 14@lx-dante [Subscribed to own signal]
 ```
 
 #### Remove a subscription
 ```
-python -m netaudio -d lx-dante --remove-subscription='100'
-
-python -m netaudio -d lx-dante --list-subscriptions
+netaudio subscription remove --rx-channel-name=100 --rx-device-name=lx-dante
 …
 99@lx-dante <- 99@lx-dante
 101@lx-dante <- 101@lx-dante
@@ -112,23 +94,15 @@ If `--tx-device-name` is not specified, the same device as the one targeted by `
 Nothing stops you from making invalid connections that would normally be prohibited by Dante Controller's interface.
 
 ```
-python -m netaudio -d lx-dante --add-subscription='100' --tx-channel-name='100' --tx-device-name='lx-dante'
+netaudio subscription add --tx-device-name=lx-dante --tx-channel-name=100 --rx-channel-name=100 --rx-device-name=lx-dante
+100@lx-dante <- 100@lx-dante
 
-python -m netaudio -d lx-dante --list-subscriptions
+netaudio subscription list
 …
 99@lx-dante <- 99@lx-dante
 100@lx-dante <- 100@lx-dante
 101@lx-dante <- 101@lx-dante
 …
-```
-
-#### List device sample rate
-```
-python -m netaudio -l --list-sample-rate
-avio-usb
-48000
-lx-dante
-192000
 ```
 
 #### Set the sample rate
@@ -140,6 +114,7 @@ Specify the value in Hz.
 - 176400
 - 192000
 ```
+
 python -m netaudio -d a32 --set-sample-rate 48000
 Setting sample rate of a32 192.168.1.34 to 48000
 
@@ -183,11 +158,8 @@ DiNET-TX-8031d3
 #### Set the device latency
 Use a float representing the value in milliseconds. Custom values that don't appear in Dante Controller's interface seem to be allowed but will display a warning.
 ```
-python -m netaudio -d a32 --set-latency='0.25'
-Setting latency of a32 to 0.25
-
-python -m netaudio -d a32 --set-latency='10'
-Setting latency of a32 to 10.0
+netaudio config --device-name=avio-usb-2 --set-latency=1
+Setting latency of avio-usb-2 to 1 ms
 ```
 
 #### Set the device encoding
@@ -196,8 +168,8 @@ Setting latency of a32 to 10.0
 - 32
 
 ```
-python -m netaudio -d lx-dante --set-encoding 32
-Setting encoding of lx-dante 192.168.1.39 to 32
+netaudio config --device-name=avio-usb-2 --set-encoding=32
+Setting encoding of avio-usb-2 192.168.1.36 to 32
 ```
 
 #### Set AVIO gain level
