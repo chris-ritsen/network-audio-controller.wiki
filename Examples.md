@@ -190,10 +190,10 @@ AVIO Output devices have these levels:
 - 5: -10 dBV
 
 ```
-python -m netaudio --channel-number 1 --set-gain-level 5 -d avio-input-2
-Setting gain level of avio-input-2 192.168.1.42 to -10 dBV on channel 1
+netaudio config --set-gain-level=1 --channel-number=1 --device-name=avio-input-2
+Setting gain level of avio-input-2 192.168.1.42 to +24 dBu on channel 1
 
-python -m netaudio --channel-number 1 --set-gain-level 1 -d avio-output-2
+netaudio config --set-gain-level=1 --channel-number=1 --device-name=avio-output-2
 Setting gain level of avio-output-2 192.168.1.33 to +18 dBu on channel 1
 ```
 
