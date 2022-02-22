@@ -145,16 +145,13 @@ python -m netaudio -d avio-usb-3 --list-rx
 #### Changing the device name
 
 ```
-python -m netaudio --set-device-name 'DI box' -d 192.168.1.41
+poetry run netaudio config --device-host=192.168.1.41 --set-device-name='DI box'
 Setting device name for dinet-tx-1 192.168.1.41 to DI box
 
-python -m netaudio -l -d 192.168.1.41
-DI box
-
-python -m netaudio --reset-device-name -d 192.168.1.41
+netaudio config --reset-device-name --device-name='DI box'
 Resetting device name for DI box 192.168.1.41
 
-python -m netaudio -l -d 192.168.1.41
+netaudio device list --host 192.168.1.41 
 DiNET-TX-8031d3
 ```
 
