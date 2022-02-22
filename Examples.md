@@ -2,6 +2,7 @@ This page is currently out-of-date with the newest version of the program. Run `
 
 #### List names of devices on the network
 ```
+netaudio device list
 dinet-tx-1
 avio-usb
 avio-output-2
