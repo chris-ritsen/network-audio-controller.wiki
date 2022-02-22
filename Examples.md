@@ -202,79 +202,84 @@ Setting gain level of avio-output-2 192.168.1.33 to +18 dBu on channel 1
 
 #### JSON output
 ```
-python -m netaudio --json -d avio-usb
+netaudio device list --name=avio-output-2 --json
 {
-  "ipv4": "192.168.1.32",
-  "mac_address": "001dc1fffe50368b",
-  "manufacturer": "Audinate",
-  "name": "avio-usb",
-  "receivers": {
-    "1": {
-      "name": "playback_1",
-      "number": 1
-    },
-    "2": {
-      "name": "playback_2",
-      "number": 2
-    }
-  },
-  "sample_rate": 48000,
-  "server_name": "AVIOUSB-50368b.local.",
-  "services": {
-    "avio-usb._netaudio-arc._udp.local.": {
-      "name": "avio-usb._netaudio-arc._udp.local.",
-      "port": 4440,
-      "properties": {
-        "arcp_vers": "2.7.41",
-        "arcp_min": "0.2.4",
-        "router_vers": "4.0.2",
-        "router_info": "DIOUSB",
-        "mf": "Audinate",
-        "model": "DIOUSB"
+  "AVIOAO2-506217.local.": {
+    "channels": {
+      "receivers": {
+        "1": {
+          "name": "CH1"
+        },
+        "2": {
+          "name": "CH2"
+        }
       },
-      "type": "_netaudio-arc._udp.local."
+      "transmitters": {}
     },
-    "avio-usb._netaudio-dbc._udp.local.": {
-      "name": "avio-usb._netaudio-dbc._udp.local.",
-      "port": 4455,
-      "properties": {},
-      "type": "_netaudio-dbc._udp.local."
-    },
-    "avio-usb._netaudio-cmc._udp.local.": {
-      "name": "avio-usb._netaudio-cmc._udp.local.",
-      "port": 8800,
-      "properties": {
-        "id": "001dc1fffe50368b",
-        "process": "0",
-        "cmcp_vers": "1.2.0",
-        "cmcp_min": "1.0.0",
-        "server_vers": "4.0.2",
-        "channels": "0x6000004d",
-        "mf": "Audinate",
-        "model": "DIOUSB"
+    "ipv4": "192.168.1.33",
+    "mac_address": "001dc1fffe506217",
+    "model_id": "DAO2",
+    "name": "avio-output-2",
+    "sample_rate": 48000,
+    "server_name": "AVIOAO2-506217.local.",
+    "services": {
+      "avio-output-2._netaudio-arc._udp.local.": {
+        "ipv4": "192.168.1.33",
+        "name": "avio-output-2._netaudio-arc._udp.local.",
+        "port": 4440,
+        "properties": {
+          "arcp_vers": "2.7.41",
+          "arcp_min": "0.2.4",
+          "router_vers": "4.0.2",
+          "router_info": "DAO2",
+          "mf": "Audinate",
+          "model": "DAO2"
+        },
+        "server_name": "AVIOAO2-506217.local.",
+        "type": "_netaudio-arc._udp.local."
       },
-      "type": "_netaudio-cmc._udp.local."
-    }
-  },
-  "subscriptions": [
-    [
-      "playback_1@avio-usb",
-      "13@lx-dante"
-    ],
-    [
-      "playback_2@avio-usb",
-      "13@lx-dante"
+      "avio-output-2._netaudio-dbc._udp.local.": {
+        "ipv4": "192.168.1.33",
+        "name": "avio-output-2._netaudio-dbc._udp.local.",
+        "port": 4455,
+        "properties": {},
+        "server_name": "AVIOAO2-506217.local.",
+        "type": "_netaudio-dbc._udp.local."
+      },
+      "avio-output-2._netaudio-cmc._udp.local.": {
+        "ipv4": "192.168.1.33",
+        "name": "avio-output-2._netaudio-cmc._udp.local.",
+        "port": 8800,
+        "properties": {
+          "id": "001dc1fffe506217",
+          "process": "0",
+          "cmcp_vers": "1.2.0",
+          "cmcp_min": "1.0.0",
+          "server_vers": "4.0.2",
+          "channels": "0x6000004d",
+          "mf": "Audinate",
+          "model": "DAO2"
+        },
+        "server_name": "AVIOAO2-506217.local.",
+        "type": "_netaudio-cmc._udp.local."
+      }
+    },
+    "subscriptions": [
+      {
+        "rx_channel": "CH1",
+        "rx_device": "avio-output-2",
+        "tx_channel": "Output 17",
+        "tx_device": "a32",
+        "status_text": "Subscription unresolved"
+      },
+      {
+        "rx_channel": "CH2",
+        "rx_device": "avio-output-2",
+        "tx_channel": "Output 17",
+        "tx_device": "a32",
+        "status_text": "Subscription unresolved"
+      }
     ]
-  ],
-  "transmitters": {
-    "1": {
-      "name": "Left",
-      "number": 1
-    },
-    "2": {
-      "name": "Right",
-      "number": 2
-    }
   }
 }
 ```
