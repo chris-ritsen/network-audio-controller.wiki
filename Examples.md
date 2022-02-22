@@ -1,3 +1,5 @@
+This page is currently out-of-date with the newest version of the program. Run `netaudio help` to learn about the commands.
+
 #### List names of devices on the network
 ```
 dinet-tx-1
