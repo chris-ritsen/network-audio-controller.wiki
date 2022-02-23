@@ -127,19 +127,23 @@ Setting sample rate of a32 192.168.1.34 to 192000
 
 #### Changing a channel name
 ```
-python -m netaudio -d avio-usb-3 --channel-type=rx --set-channel-name='Output 1' --channel-number 1
-Setting name of rx channel 1 for avio-usb-3 192.168.1.43 to Output 1
+netaudio config --set-channel-name='Left Input' --channel-number=1 --channel-type=rx --device-name='avio-output-2' 
+Setting name of rx channel 1 for avio-output-2 192.168.1.33 to Left Input
 
-python -m netaudio -d avio-usb-3 --list-rx
-1:Output 1
-2:Right
+netaudio channel list --device-name='avio-output-2' 
+avio-output-2
+rx channels
+1:Left Input
+2:CH2
 
-python -m netaudio -d avio-usb-3 --channel-type=rx --reset-channel-name --channel-number 1
-Resetting name of rx channel 1 for avio-usb-3 192.168.1.43
+netaudio config --reset-channel-name --channel-number=1 --channel-type=rx --device-name='avio-output-2' 
+Resetting name of rx channel 1 for avio-output-2 192.168.1.33
 
-python -m netaudio -d avio-usb-3 --list-rx
-1:Left
-2:Right
+netaudio channel list --device-name='avio-output-2'                                                    
+avio-output-2
+rx channels
+1:CH1
+2:CH2
 ```
 
 #### Changing the device name
