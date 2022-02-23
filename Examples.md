@@ -116,13 +116,10 @@ Specify the value in Hz.
 - 96000
 - 176400
 - 192000
+
 ```
-
-python -m netaudio -d a32 --set-sample-rate 48000
-Setting sample rate of a32 192.168.1.34 to 48000
-
-python -m netaudio -d a32 --set-sample-rate 192000
-Setting sample rate of a32 192.168.1.34 to 192000
+poetry run netaudio config --device-name='avio-output-2' --set-sample-rate 48000
+Setting sample rate of avio-output-2 192.168.1.33 to 48000
 ```
 
 #### Changing a channel name
